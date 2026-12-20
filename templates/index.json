@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "bento": {
+      "type": "category-bento",
+      "settings": {}
+    },
+    "split": {
+      "type": "split-gift-banner",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "bento",
+    "split",
+    "featured"
+  ]
+}

@@ -1,0 +1,28 @@
+<div class="container" style="padding:56px 32px;max-width:960px;">
+  <h1 style="font-family:var(--font-serif);margin:0 0 32px;">Your Shopping Bag</h1>
+  {% if cart.item_count > 0 %}
+    <form action="/cart" method="post">
+      {% for item in cart.items %}
+        <div style="display:grid;grid-template-columns:100px 1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid #e5e5e5;align-items:center;">
+          <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title }}" style="width:100px;height:120px;object-fit:cover;background:#f7f3ee;">
+          <div>
+            <a href="{{ item.url }}" style="font-weight:500;font-size:15px;">{{ item.title }}</a>
+            <div style="color:#666;font-size:13px;margin-top:4px;">{{ item.final_price | money }}</div>
+          </div>
+          <div style="font-weight:500;">{{ item.final_line_price | money }}</div>
+        </div>
+      {% endfor %}
+      <div style="margin-top:24px;">
+        <label for="CartNote" style="display:block;font-size:13px;margin-bottom:8px;">Complimentary Holiday Gift Message</label>
+        <textarea id="CartNote" name="note" rows="3" style="width:100%;padding:12px;border:1px solid #e5e5e5;">{{ cart.note }}</textarea>
+      </div>
+      <div style="text-align:right;margin-top:28px;">
+        <div style="font-size:18px;font-weight:600;margin-bottom:18px;">Subtotal: {{ cart.total_price | money }}</div>
+        <button type="submit" name="checkout" class="btn-primary">Proceed to Checkout</button>
+      </div>
+    </form>
+  {% else %}
+    <p style="color:#666;margin-bottom:24px;">Your bag is currently empty. Use the bag drawer to preview demo items or add real products in Shopify Admin.</p>
+    <a href="/collections/all" class="btn-primary">Explore Collection</a>
+  {% endif %}
+</div>

@@ -1,0 +1,59 @@
+{% include 'catalog-data' %}
+<section class="container">
+  <div class="section-header">
+    <h2>Holiday Icons</h2>
+    <p>Curated leather silhouettes ready to gift.</p>
+  </div>
+  <div class="product-grid">
+    {% if collections.all.products.size > 0 %}
+      {% for product in collections.all.products limit: 12 %}
+        {% assign first_variant = product.selected_or_first_available_variant %}
+        {% assign fallback_idx = forloop.index0 | modulo: demo_catalog.size %}
+        {% assign fallback_row = demo_catalog[fallback_idx] | split: '|' %}
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <a href="{{ product.url }}">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}">
+              {% else %}
+                <img src="{{ fallback_row[4] }}" alt="{{ product.title | escape }}">
+              {% endif %}
+            </a>
+            <button type="button" class="wishlist-btn" data-wishlist-id="{{ product.id }}"
+              onclick='window.toggleWishlist({"id":{{ product.id | json }},"title":{{ product.title | json }},"price":{{ product.price | money | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}{{ fallback_row[4] | json }}{% endif %},"url":{{ product.url | json }}})'
+              aria-label="Save to wishlist">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </button>
+            <button type="button" class="product-quick-add" onclick="window.addToCartAjax({{ first_variant.id }}, 1)">Quick Add</button>
+          </div>
+          <a href="{{ product.url }}" class="product-title">{{ product.title }}</a>
+          <div class="product-price">{{ product.price | money }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      {% for row in demo_catalog limit: 8 %}
+        {% assign p = row | split: '|' %}
+        {% assign price_num = p[2] | remove: '$' | times: 100 | round %}
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <a href="/products/{{ p[1] }}">
+              <img src="{{ p[4] }}" alt="{{ p[0] }}">
+            </a>
+            <button type="button" class="wishlist-btn" data-wishlist-id="{{ p[1] }}"
+              onclick='window.toggleWishlist({"id":"{{ p[1] }}","title":"{{ p[0] }}","price":"{{ p[2] }}","image":"{{ p[4] }}","url":"/products/{{ p[1] }}"})'
+              aria-label="Save to wishlist">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </button>
+            <button type="button" class="product-quick-add"
+              onclick='window.addToCartAjax("demo-{{ p[1] }}", 1, {"title":"{{ p[0] }}","priceCents":{{ price_num }},"image":"{{ p[4] }}"})'>Quick Add</button>
+          </div>
+          <a href="/products/{{ p[1] }}" class="product-title">{{ p[0] }}</a>
+          <div class="product-price">{{ p[2] }}</div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Featured Products", "settings": [], "presets": [{"name": "Featured Products"}] }
+{% endschema %}

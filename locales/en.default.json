@@ -1,0 +1,14 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search COACH",
+      "title": "Search Results"
+    },
+    "cart": {
+      "title": "Your Bag",
+      "empty": "Your shopping bag is currently empty.",
+      "checkout": "Checkout",
+      "subtotal": "Subtotal"
+    }
+  }
+}

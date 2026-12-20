@@ -1,0 +1,23 @@
+<div class="container" style="padding:60px 32px;max-width:960px;">
+  <h1 style="font-family:var(--font-serif);font-size:38px;margin:0 0 16px;">{{ page.title }}</h1>
+  {% if page.content != blank %}
+    <div style="color:#444;line-height:1.8;font-size:15px;">{{ page.content }}</div>
+  {% else %}
+    {% if page.handle == 'stores' %}
+      <p style="color:#666;font-size:15px;margin-bottom:28px;">Visit COACH flagship boutiques for complimentary monogramming and holiday gift wrapping.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+        <div style="border:1px solid #e5e5e5;padding:24px;background:#f7f3ee;">
+          <h3 style="margin:0 0 8px;">Fifth Avenue Flagship</h3>
+          <p style="margin:0;font-size:14px;color:#555;">595 Madison Ave, New York, NY &middot; Mon&ndash;Sun 10am&ndash;8pm</p>
+        </div>
+        <div style="border:1px solid #e5e5e5;padding:24px;background:#f7f3ee;">
+          <h3 style="margin:0 0 8px;">Rodeo Drive Boutique</h3>
+          <p style="margin:0;font-size:14px;color:#555;">457 N Rodeo Dr, Beverly Hills, CA &middot; Mon&ndash;Sun 10am&ndash;7pm</p>
+        </div>
+      </div>
+    {% else %}
+      <p style="color:#666;font-size:15px;line-height:1.8;">Celebrate the season with COACH signature leather goods. Include a complimentary gift note on every order or choose a ribbon-topped gift box at checkout.</p>
+      <div style="margin-top:24px;"><a href="/collections/gifts" class="btn-primary">Shop Holiday Gifts</a></div>
+    {% endif %}
+  {% endif %}
+</div>

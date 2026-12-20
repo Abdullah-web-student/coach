@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>COACH</h4>
+        <p style="font-size:13px;color:#cfcfcf;line-height:1.7;max-width:300px;">Sign up for exclusive holiday previews, new leather arrivals, and personalized gifting.</p>
+        <form action="/contact#contact_form" method="post" class="footer-newsletter">
+          <input type="email" name="contact[email]" placeholder="Enter your email" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/collections/all">New Arrivals</a></li>
+          <li><a href="/collections/women">Women</a></li>
+          <li><a href="/collections/men">Men</a></li>
+          <li><a href="/collections/shoulder-bags">Shoulder Bags</a></li>
+          <li><a href="/collections/sale">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Services</h4>
+        <ul>
+          <li><a href="/pages/gift-guide">Gift Guide</a></li>
+          <li><a href="/pages/stores">Boutiques</a></li>
+          <li><a href="/cart">Shopping Bag</a></li>
+          <li><a href="/search">Search</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/collections/find-your-courage">Find Your Courage</a></li>
+          <li><a href="/pages/about">About COACH</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} COACH. All rights reserved.</span>
+      <span>United States (USD $)</span>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [] }
+{% endschema %}

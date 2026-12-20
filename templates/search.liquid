@@ -1,0 +1,47 @@
+{% include 'catalog-data' %}
+<div class="container" style="padding:48px 32px;">
+  <div class="section-header">
+    <h2>Search Results</h2>
+    {% if search.performed %}
+      <p>{{ search.results_count }} results for "{{ search.terms }}"</p>
+    {% endif %}
+  </div>
+  <div class="product-grid">
+    {% if search.results_count > 0 %}
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          {% assign fallback_idx = forloop.index0 | modulo: demo_catalog.size %}
+          {% assign fallback_row = demo_catalog[fallback_idx] | split: '|' %}
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <a href="{{ item.url }}">
+                {% if item.featured_image %}
+                  <img src="{{ item.featured_image | image_url: width: 800 }}" alt="{{ item.title | escape }}">
+                {% else %}
+                  <img src="{{ fallback_row[4] }}" alt="{{ item.title | escape }}">
+                {% endif %}
+              </a>
+            </div>
+            <a href="{{ item.url }}" class="product-title">{{ item.title }}</a>
+            <div class="product-price">{{ item.price | money }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      {% assign q = search.terms | downcase %}
+      {% for row in demo_catalog %}
+        {% assign p = row | split: '|' %}
+        {% assign title_l = p[0] | downcase %}
+        {% if q == '' or title_l contains q or p[3] contains q %}
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <a href="/products/{{ p[1] }}"><img src="{{ p[4] }}" alt="{{ p[0] }}"></a>
+            </div>
+            <a href="/products/{{ p[1] }}" class="product-title">{{ p[0] }}</a>
+            <div class="product-price">{{ p[2] }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

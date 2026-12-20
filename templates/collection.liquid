@@ -1,0 +1,75 @@
+{% include 'catalog-data' %}
+{% assign handle = collection.handle | default: 'all' %}
+<div class="container" style="padding:44px 32px;">
+  <div class="section-header">
+    <h2>{{ collection.title | default: handle | replace: '-', ' ' | capitalize }}</h2>
+    <p>{{ collection.description | default: 'Handcrafted leather goods and seasonal gift edits.' }}</p>
+  </div>
+  <div class="filter-bar">
+    <a href="/collections/all" class="filter-pill {% if handle == 'all' %}active{% endif %}">All</a>
+    <a href="/collections/women" class="filter-pill {% if handle == 'women' %}active{% endif %}">Women</a>
+    <a href="/collections/men" class="filter-pill {% if handle == 'men' %}active{% endif %}">Men</a>
+    <a href="/collections/shoulder-bags" class="filter-pill {% if handle == 'shoulder-bags' %}active{% endif %}">Shoulder Bags</a>
+    <a href="/collections/gifts" class="filter-pill {% if handle == 'gifts' %}active{% endif %}">Gifts</a>
+    <a href="/collections/sale" class="filter-pill {% if handle == 'sale' %}active{% endif %}">Sale</a>
+    <a href="/collections/find-your-courage" class="filter-pill {% if handle == 'find-your-courage' %}active{% endif %}">Find Your Courage</a>
+  </div>
+  <div class="product-grid">
+    {% if collection.products.size > 0 %}
+      {% for product in collection.products %}
+        {% assign first_variant = product.selected_or_first_available_variant %}
+        {% assign fallback_idx = forloop.index0 | modulo: demo_catalog.size %}
+        {% assign fallback_row = demo_catalog[fallback_idx] | split: '|' %}
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <a href="{{ product.url }}">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}">
+              {% else %}
+                <img src="{{ fallback_row[4] }}" alt="{{ product.title | escape }}">
+              {% endif %}
+            </a>
+            <button type="button" class="wishlist-btn" data-wishlist-id="{{ product.id }}"
+              onclick='window.toggleWishlist({"id":{{ product.id | json }},"title":{{ product.title | json }},"price":{{ product.price | money | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}{{ fallback_row[4] | json }}{% endif %},"url":{{ product.url | json }}})'
+              aria-label="Save to wishlist">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </button>
+            <button type="button" class="product-quick-add" onclick="window.addToCartAjax({{ first_variant.id }}, 1)">Quick Add</button>
+          </div>
+          <a href="{{ product.url }}" class="product-title">{{ product.title }}</a>
+          <div class="product-price">{{ product.price | money }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      {% for row in demo_catalog %}
+        {% assign p = row | split: '|' %}
+        {% assign tags = p[3] | split: ',' %}
+        {% assign show_item = false %}
+        {% if handle == 'all' or handle == 'shop-by' %}
+          {% assign show_item = true %}
+        {% elsif tags contains handle %}
+          {% assign show_item = true %}
+        {% endif %}
+        {% if show_item %}
+          {% assign price_num = p[2] | remove: '$' | times: 100 | round %}
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <a href="/products/{{ p[1] }}">
+                <img src="{{ p[4] }}" alt="{{ p[0] }}">
+              </a>
+              <button type="button" class="wishlist-btn" data-wishlist-id="{{ p[1] }}"
+                onclick='window.toggleWishlist({"id":"{{ p[1] }}","title":"{{ p[0] }}","price":"{{ p[2] }}","image":"{{ p[4] }}","url":"/products/{{ p[1] }}"})'
+                aria-label="Save to wishlist">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              </button>
+              <button type="button" class="product-quick-add"
+                onclick='window.addToCartAjax("demo-{{ p[1] }}", 1, {"title":"{{ p[0] }}","priceCents":{{ price_num }},"image":"{{ p[4] }}"})'>Quick Add</button>
+            </div>
+            <a href="/products/{{ p[1] }}" class="product-title">{{ p[0] }}</a>
+            <div class="product-price">{{ p[2] }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
