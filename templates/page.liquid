@@ -1,10 +1,5 @@
-{% assign p_img = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1920&q=85' %}
-{% if page.handle == 'stores' %}
-  {% assign p_img = 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=85' %}
-{% endif %}
-{% render 'page-hero', compact: true, image_url: p_img, heading: page.title, subheading: 'COACH Holiday Collection' %}
-
-<div class="container" style="padding:48px 32px;max-width:960px;">
+<div class="container" style="padding:60px 32px;max-width:960px;">
+  <h1 style="font-family:var(--font-serif);font-size:38px;margin:0 0 16px;">{{ page.title }}</h1>
   {% if page.content != blank %}
     <div style="color:#444;line-height:1.8;font-size:15px;">{{ page.content }}</div>
   {% else %}

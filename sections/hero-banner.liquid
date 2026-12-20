@@ -1,12 +1,9 @@
-{% assign is_compact = compact | default: false %}
-<section class="hero-banner{% if is_compact %} hero-banner--compact{% endif %}">
-  <img src="{{ image_url | default: section.settings.image_url | default: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=85' }}" alt="{{ heading | default: section.settings.heading | escape }}">
+<section class="hero-banner">
+  <img src="{{ section.settings.image_url | default: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=85' }}" alt="COACH Holiday Collection">
   <div class="hero-overlay">
-    <h1>{{ heading | default: section.settings.heading }}</h1>
-    <p>{{ subheading | default: section.settings.subheading }}</p>
-    {% unless is_compact %}
-      <a href="{{ section.settings.cta_link }}" class="btn-light">{{ section.settings.cta_label }}</a>
-    {% endunless %}
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.subheading }}</p>
+    <a href="{{ section.settings.cta_link }}" class="btn-light">{{ section.settings.cta_label }}</a>
   </div>
 </section>
 {% schema %}
