@@ -2,7 +2,12 @@
   "sections": {
     "hero": {
       "type": "hero-banner",
-      "settings": {}
+      "settings": {
+        "heading": "Unwrap the Season",
+        "subheading": "Timeless leather craftsmanship, wrapped for holiday gifting.",
+        "cta_label": "Shop Holiday",
+        "cta_link": "/collections/all"
+      }
     },
     "bento": {
       "type": "category-bento",
