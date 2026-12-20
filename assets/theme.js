@@ -81,14 +81,21 @@
   window.openCartDrawer = function() { openDrawer('cart-drawer'); refreshCart(); };
   window.openWishlistDrawer = function() { updateWishlistUI(); openDrawer('wishlist-drawer'); };
 
-  window.addToCartAjax = function(variantId, qty = 1, fallbackItem = null) {
+  window.addToCartAjax = function(variantId, qty = 1, fallbackItem = null, options = {}) {
+    const shouldOpenDrawer = Boolean(options && options.openDrawer);
+    const finish = () => {
+      window.refreshCart();
+      if (shouldOpenDrawer) {
+        window.openCartDrawer();
+      }
+    };
     if (!variantId || String(variantId).startsWith('demo-')) {
       const items = getDemoCart();
       const existing = items.find(i => i.id === variantId);
       if (existing) existing.quantity += qty;
       else if (fallbackItem) items.push({ ...fallbackItem, id: variantId, quantity: qty });
       saveDemoCart(items);
-      window.openCartDrawer();
+      finish();
       return;
     }
     fetch('/cart/add.js', {
@@ -100,14 +107,14 @@
       if (!res.ok) throw new Error('Shopify cart error');
       return res.json();
     })
-    .then(() => { window.openCartDrawer(); })
+    .then(() => { finish(); })
     .catch(() => {
       if (fallbackItem) {
         const items = getDemoCart();
         items.push({ ...fallbackItem, id: variantId, quantity: qty });
         saveDemoCart(items);
       }
-      window.openCartDrawer();
+      finish();
     });
   };
 

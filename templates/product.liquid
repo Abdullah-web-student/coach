@@ -87,7 +87,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var numericId = parseInt(vid, 10);
     var targetId = (!isNaN(numericId) && String(numericId) === String(vid)) ? numericId : ('demo-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
     if (typeof window.addToCartAjax === 'function') {
-      window.addToCartAjax(targetId, 1, { title: title, priceCents: priceCents, image: image });
+      window.addToCartAjax(targetId, 1, { title: title, priceCents: priceCents, image: image }, { openDrawer: false });
+      var origText = btn.getAttribute('data-orig-label') || btn.textContent;
+      btn.setAttribute('data-orig-label', origText);
+      btn.textContent = 'Added to Bag';
+      setTimeout(function() { btn.textContent = origText; }, 1400);
     }
   });
 });
