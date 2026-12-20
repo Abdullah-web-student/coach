@@ -650,3 +650,15 @@ body { padding-top: 112px; }
   border-radius: 999px !important;
   box-shadow: 0 10px 26px rgba(17, 17, 17, 0.22) !important;
 }
+
+/* v5 Mobile Search Icon & WhatsApp Icon Visibility */
+.mobile-search-btn { display: none; }
+@media (max-width: 768px) {
+  .mobile-search-btn { display: inline-flex !important; }
+}
+.whatsapp-sticky-btn svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
