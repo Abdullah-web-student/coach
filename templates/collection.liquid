@@ -1,10 +1,33 @@
 {% include 'catalog-data' %}
 {% assign handle = collection.handle | default: 'all' %}
-<div class="container" style="padding:44px 32px;">
-  <div class="section-header">
-    <h2>{{ collection.title | default: handle | replace: '-', ' ' | capitalize }}</h2>
-    <p>{{ collection.description | default: 'Handcrafted leather goods and seasonal gift edits.' }}</p>
-  </div>
+{% assign hero_title = collection.title | default: handle | replace: '-', ' ' | capitalize %}
+{% assign hero_sub = collection.description | default: 'Handcrafted leather goods and seasonal gift edits.' %}
+{% case handle %}
+  {% when 'women' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Women' %}
+  {% when 'men' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Men' %}
+  {% when 'sale' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Sale' %}
+  {% when 'shoulder-bags' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Shoulder Bags' %}
+  {% when 'gifts' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Gifts' %}
+  {% when 'find-your-courage' %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1920&q=85' %}
+    {% assign hero_title = 'Find Your Courage' %}
+  {% else %}
+    {% assign hero_img = 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=85' %}
+{% endcase %}
+
+{% render 'page-hero', compact: true, image_url: hero_img, heading: hero_title, subheading: hero_sub %}
+
+<div class="container" style="padding:36px 32px 48px;">
   <div class="filter-bar">
     <a href="/collections/all" class="filter-pill {% if handle == 'all' %}active{% endif %}">All</a>
     <a href="/collections/women" class="filter-pill {% if handle == 'women' %}active{% endif %}">Women</a>
@@ -14,8 +37,14 @@
     <a href="/collections/sale" class="filter-pill {% if handle == 'sale' %}active{% endif %}">Sale</a>
     <a href="/collections/find-your-courage" class="filter-pill {% if handle == 'find-your-courage' %}active{% endif %}">Find Your Courage</a>
   </div>
+
   <div class="product-grid">
-    {% if collection.products.size > 0 %}
+    {% assign use_shopify_collection = false %}
+    {% if collection.products.size > 0 and handle != 'all' %}
+      {% assign use_shopify_collection = true %}
+    {% endif %}
+
+    {% if use_shopify_collection %}
       {% for product in collection.products %}
         {% assign first_variant = product.selected_or_first_available_variant %}
         {% assign fallback_idx = forloop.index0 | modulo: demo_catalog.size %}
