@@ -59,6 +59,21 @@
     document.getElementById(id)?.classList.add('open');
   }
   window.openMobileMenu = function() { openDrawer('mobile-drawer'); };
+
+  window.toggleMobileSearch = function(forceState) {
+    var bar = document.getElementById('mobile-search-bar');
+    if (!bar) return;
+    var nextOpen = typeof forceState === 'boolean' ? forceState : !bar.classList.contains('open');
+    bar.classList.toggle('open', nextOpen);
+    bar.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+    if (nextOpen) {
+      setTimeout(function() {
+        var inp = document.getElementById('mobile-search-input');
+        if (inp) inp.focus();
+      }, 40);
+    }
+  };
+
   window.closeAllDrawers = function() {
     document.getElementById('drawer-backdrop')?.classList.remove('open');
     document.querySelectorAll('.side-drawer, .mobile-drawer').forEach(d => d.classList.remove('open'));
