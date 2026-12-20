@@ -1,28 +1,56 @@
-<div class="container" style="padding:56px 32px;max-width:960px;">
-  <h1 style="font-family:var(--font-serif);margin:0 0 32px;">Your Shopping Bag</h1>
-  {% if cart.item_count > 0 %}
-    <form action="/cart" method="post">
-      {% for item in cart.items %}
-        <div style="display:grid;grid-template-columns:100px 1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid #e5e5e5;align-items:center;">
-          <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title }}" style="width:100px;height:120px;object-fit:cover;background:#f7f3ee;">
-          <div>
-            <a href="{{ item.url }}" style="font-weight:500;font-size:15px;">{{ item.title }}</a>
-            <div style="color:#666;font-size:13px;margin-top:4px;">{{ item.final_price | money }}</div>
+<div class="container" style="padding:56px 32px 84px;">
+  <div class="section-header">
+    <h2>{{ 'general.cart.title' | t }}</h2>
+  </div>
+  <div id="cart-page-container">
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post">
+        {% for item in cart.items %}
+          <div class="drawer-item" style="grid-template-columns:96px 1fr auto;align-items:center;">
+            <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" style="width:96px;height:112px;">
+            <div>
+              <a href="{{ item.url }}" style="font-weight:500;font-size:15px;">{{ item.product.title }}</a>
+              <div style="font-size:13px;color:#666;margin-top:4px;">Qty: {{ item.quantity }} &middot; {{ item.final_line_price | money }}</div>
+            </div>
+            <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="font-size:12px;text-decoration:underline;">Remove</a>
           </div>
-          <div style="font-weight:500;">{{ item.final_line_price | money }}</div>
+        {% endfor %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid #e5e5e5;">
+          <div style="font-size:18px;font-weight:500;">Subtotal: {{ cart.total_price | money }}</div>
+          <button type="submit" name="checkout" class="btn-primary">Checkout</button>
         </div>
-      {% endfor %}
-      <div style="margin-top:24px;">
-        <label for="CartNote" style="display:block;font-size:13px;margin-bottom:8px;">Complimentary Holiday Gift Message</label>
-        <textarea id="CartNote" name="note" rows="3" style="width:100%;padding:12px;border:1px solid #e5e5e5;">{{ cart.note }}</textarea>
+      </form>
+    {% else %}
+      <div id="cart-page-fallback">
+        <p style="text-align:center;color:#666;">{{ 'general.cart.empty' | t }}</p>
+        <div style="text-align:center;margin-top:20px;">
+          <a href="/collections/all" class="btn-primary">Explore Collection</a>
+        </div>
       </div>
-      <div style="text-align:right;margin-top:28px;">
-        <div style="font-size:18px;font-weight:600;margin-bottom:18px;">Subtotal: {{ cart.total_price | money }}</div>
-        <button type="submit" name="checkout" class="btn-primary">Proceed to Checkout</button>
-      </div>
-    </form>
-  {% else %}
-    <p style="color:#666;margin-bottom:24px;">Your bag is currently empty. Use the bag drawer to preview demo items or add real products in Shopify Admin.</p>
-    <a href="/collections/all" class="btn-primary">Explore Collection</a>
-  {% endif %}
+    {% endif %}
+  </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var fallback = document.getElementById('cart-page-fallback');
+  if (!fallback) return;
+  try {
+    var items = JSON.parse(localStorage.getItem('coach_demo_cart_items') || '[]');
+    if (!items.length) return;
+    var total = items.reduce(function(s, i){ return s + (i.priceCents * (i.quantity || 1)); }, 0);
+    fallback.innerHTML = items.map(function(item, idx){
+      var line = (item.priceCents * (item.quantity || 1)) / 100;
+      return '<div class="drawer-item" style="grid-template-columns:96px 1fr auto;align-items:center;">' +
+        '<img src="' + (item.image || '') + '" alt="' + item.title + '" style="width:96px;height:112px;">' +
+        '<div><div style="font-weight:500;font-size:15px;">' + item.title + '</div>' +
+        '<div style="font-size:13px;color:#666;margin-top:4px;">Qty: ' + (item.quantity || 1) + ' &middot; $' + line.toFixed(2) + '</div></div>' +
+        '<button type="button" style="background:none;border:none;text-decoration:underline;font-size:12px;cursor:pointer;" onclick="window.removeDemoCartItem(' + idx + ');location.reload();">Remove</button>' +
+      '</div>';
+    }).join('') +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid #e5e5e5;">' +
+      '<div style="font-size:18px;font-weight:500;">Subtotal: $' + (total / 100).toFixed(2) + '</div>' +
+      '<a href="/checkout" class="btn-primary">Checkout</a>' +
+    '</div>';
+  } catch (e) {}
+});
+</script>

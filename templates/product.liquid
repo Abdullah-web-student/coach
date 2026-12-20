@@ -22,10 +22,34 @@
         <div class="pdp-price">{{ product.price | money }}</div>
         <div class="pdp-desc">{{ product.description }}</div>
         <div class="pdp-actions">
-          <button type="button" class="btn-primary" onclick="window.addToCartAjax({{ first_variant.id }}, 1)">Add to Cart</button>
+          <button type="button" class="btn-primary" onclick="window.addToCartAjax({{ first_variant.id }}, 1, {'title':{{ product.title | json }},'priceCents':{{ product.price }},'image':{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}''{% endif %}})">Add to Cart</button>
+          <button type="button" class="btn-primary" style="background:#fff;color:#111;" onclick='window.toggleWishlist({"id":{{ product.id | json }},"title":{{ product.title | json }},"price":{{ product.price | money | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}''{% endif %},"url":{{ product.url | json }}})' data-wishlist-id="{{ product.id }}">Wishlist</button>
         </div>
       </div>
     </div>
+
+    {% if collections.all.products.size > 1 %}
+      <div class="section-header" style="margin-top:24px;">
+        <h2>Related Products</h2>
+      </div>
+      <div class="product-grid">
+        {% for rel in collections.all.products limit: 5 %}
+          {% if rel.handle != product.handle %}
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <a href="{{ rel.url }}">
+                  {% if rel.featured_image %}
+                    <img src="{{ rel.featured_image | image_url: width: 600 }}" alt="{{ rel.title | escape }}">
+                  {% endif %}
+                </a>
+              </div>
+              <a href="{{ rel.url }}" class="product-title">{{ rel.title }}</a>
+              <div class="product-price">{{ rel.price | money }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
   {% elsif matched_demo != nil %}
     {% assign p = matched_demo | split: '|' %}
     {% assign price_num = p[2] | remove: '$' | times: 100 | round %}
@@ -41,6 +65,11 @@
           <button type="button" class="btn-primary" onclick='window.addToCartAjax("demo-{{ p[1] }}", 1, {"title":"{{ p[0] }}","priceCents":{{ price_num }},"image":"{{ p[4] }}"})'>Add to Cart</button>
         </div>
       </div>
+    </div>
+  {% else %}
+    <div style="padding:72px 0;text-align:center;">
+      <h1>Product not found</h1>
+      <a href="/collections/all" class="btn-primary" style="margin-top:16px;">Back to Shop</a>
     </div>
   {% endif %}
 </div>
